@@ -92,6 +92,17 @@
   .ev{grid-template-columns:100%}
   /* 일본어는 띄어쓰기가 없어서 낱말 단위로만 줄을 바꾸면 창 밖으로 잘린다 */
   :lang(ja) #ban,:lang(ja) .pn p,:lang(ja) .cd,:lang(ja) .how div,:lang(ja) #sp p,:lang(ja) .wk div{word-break:normal;line-break:strict} :lang(ja) .mp button{gap:6px}
+  /* 다른 가게로 가기: 지도 · 소개 · 트럭 길 */
+  .mving #side,.mving #money,.mving #coup,.mving #goal,.mving #buffs,.mving #hint,.mving #evc,.mving #title,.mving #lob,.mving #tabs{visibility:hidden!important}
+  #mvs{position:fixed;inset:0;z-index:6;display:none;overflow:hidden;touch-action:none} #mvs.run,#mvs.hop{display:block} #mvs img,#mvs small{display:none}
+  #mvs.run small{display:block;position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;bottom:calc(var(--b) + 24px);color:#fff;font-size:17px;padding:6px 14px 4px;border-radius:3px;background:rgba(43,38,34,.62)}
+  #mvs.arr small,.road #ban{display:none!important}
+  #mvs.hop{z-index:28} #mvs.hop::before{content:"";position:absolute;inset:-2% auto -2% 0;width:calc(100% + 40px);background:var(--c);transform:translateX(-102%)} #mvs.hop img{display:block;position:absolute;left:0;top:50%;width:300px;margin-top:-170px;transform:translateX(-300px)}
+  #mvs.in::before{animation:mv1 .46s cubic-bezier(.35,.1,.5,1) forwards} #mvs.in img{animation:mv2 .46s cubic-bezier(.35,.1,.5,1) forwards} #mvs.out::before{animation:mv3 .42s cubic-bezier(.4,0,.6,1) forwards} #mvs.out img{display:none}
+  @keyframes mv1{to{transform:translateX(-20px)}} @keyframes mv2{from{transform:translateX(-190px)}to{transform:translateX(calc(100vw - 100px))}} @keyframes mv3{from{transform:translateX(-20px)}to{transform:translateX(102vw)}}
+  #ov.ms,#ov.mm{background:none} #ov.ms{place-items:end center} #ov.ms h2,#ov.ms p{text-align:center} #ov.ms p{font-size:20px} .go2{display:grid;grid-template-columns:1.7fr 1fr;gap:10px;align-items:end} .go2 .bt{margin-top:10px}
+  #ov.mm .pn{position:absolute;inset:0;width:auto;max-width:none;max-height:none;background:none;-webkit-mask:none;mask:none;padding:0;margin:0;overflow:visible} #ov.mm h2{position:absolute;left:0;right:0;top:calc(var(--t) + 16px);text-align:center;margin:0} #ov.mm [data-x]{position:absolute;left:50%;bottom:calc(var(--b) + 16px);transform:translateX(-50%);width:min(62vw,250px);margin:0;box-shadow:none}
+  .mk{position:fixed;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:3px;background:none;border:0;padding:0;box-shadow:none;font-family:inherit} .mk b{background:#fbfaf4;color:#2b2622;font:400 18px/1.25 var(--sign);padding:4px 11px 2px;white-space:nowrap} .mk small{background:var(--red);color:#fff;font-size:16px;line-height:1.2;padding:4px 16px 3px;white-space:nowrap} .mk:disabled b{background:#cdc5b2;color:#5b5444} .mk:disabled small{background:none;color:#6b6250;font-size:14px;padding:0} .mk.on b{background:var(--yel)} @media (max-height:699px) and (orientation:portrait){.mk{flex-flow:row wrap;justify-content:center;align-content:flex-start;gap:0;min-width:142px} .mk b{font-size:16px;padding:4px 8px 2px} .mk small{font-size:15px;line-height:20px;padding:4px 9px 2px}}
 </style>
 <meta name="robots" content="noindex">
 <link rel="icon" href="data:,">
@@ -111,7 +122,7 @@
   <span id="hintT">드래그해서 이동</span>
 </div>
 <div id="joy"><i></i></div>
-<div id="iris"></div><button id="evc" class="chip" aria-label="시즌 축제"><img id="evI" alt=""><span id="evT"></span></button>
+<div id="iris"></div><div id="mvs"><img alt=""><small></small></div><button id="evc" class="chip" aria-label="시즌 축제"><img id="evI" alt=""><span id="evT"></span></button>
 <div id="title"><img id="logo" alt="가래떡 대작전">
   <div id="ltop"><button class="ib" id="lset" aria-label="설정"><svg viewBox="0 0 28 28"><path d="M4 7h20M4 14h20M4 21h20" stroke="#3b2a1d" stroke-width="3.4" stroke-linecap="round"/><g fill="#f0643a" stroke="#3b2a1d" stroke-width="2.4"><circle cx="10" cy="7" r="3.6"/><circle cx="18" cy="14" r="3.6"/><circle cx="9" cy="21" r="3.6"/></g></svg></button><button class="chip" id="lcou" aria-label="쿠폰 상점"><span class="tk"></span><span id="lcv">0</span><u>+</u></button><div class="chip"><span class="bill"><i></i></span><span id="lmv">0</span></div></div>
   <div id="lob"><div class="lb" id="lb0"></div><div class="lb" id="lb1"></div></div>
@@ -120,6 +131,6 @@
 <div id="sp"><div class="w">WEVE</div><div class="g"><img id="spl" alt="가래떡 대작전"><div class="bar"><i id="spb"></i></div><p id="spt"></p></div></div>
 <div id="err"><div><div id="errT">화면을 그리지 못했어요.<br>다른 앱을 닫고 다시 열어 주세요.</div><button onclick="location.reload()">다시 열기</button></div></div>
 <script>addEventListener('error',function(e){if(!window.G)document.getElementById('err').className='on'});addEventListener('unhandledrejection',function(){if(!window.G)document.getElementById('err').className='on'});setTimeout(function(){if(!window.G){document.getElementById('errT').innerHTML='불러오지 못했어요.<br>인터넷 연결을 확인해 주세요.';document.getElementById('err').className='on'}},20000)</script>
-<script type="module" src="./app.js"></script>
+<script type="module" src="./app.js?v=2a74780698"></script>
 </body>
 </html>
