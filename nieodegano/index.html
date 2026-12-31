@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>니 어데 가노</title>
+<meta name="description" content="지가 진짜 생선인 줄 아는 붕어빵이 부산 시장에서 바다로 도망가는 3D 웹게임. 설치 없이 바로 할 수 있어요.">
+<meta property="og:type" content="website"><meta property="og:title" content="니 어데 가노"><meta property="og:description" content="지가 진짜 생선인 줄 아는 붕어빵, 바다로 간다"><meta property="og:url" content="https://effecdi.github.io/nieodegano/"><meta property="og:image" content="https://effecdi.github.io/nieodegano/og.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#36393d"><link rel="icon" href="icon.png"><link rel="canonical" href="https://effecdi.github.io/nieodegano/">
+<style>
+@font-face{font-family:Do;src:url(f/do.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Go;src:url(f/go.woff2) format("woff2");font-display:swap}
+:root{--road:#36393d;--line:#ffc21a;--sign:#17499b;--paint:#f4f3ef;--gut:clamp(20px,6vw,96px)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--road);color:var(--paint);font:18px/1.65 Go,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;word-break:keep-all;-webkit-font-smoothing:antialiased}
+a{color:inherit}a:focus-visible{outline:4px solid var(--line);outline-offset:4px}
+.hero{position:relative;height:100vh;height:100svh;min-height:540px;overflow:hidden;background:#b9b3a6}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:56% 50%}
+.hero:after{content:"";position:absolute;inset:auto 0 0;height:62%;background:linear-gradient(transparent,rgba(24,24,26,.72))}
+.hero div{position:absolute;z-index:1;left:var(--gut);right:var(--gut);bottom:max(44px,7vh)}
+h1{font:400 clamp(66px,12.5vw,168px)/.92 Do,sans-serif;margin:0;letter-spacing:-.02em}
+.hero p{margin:14px 0 26px;font-size:clamp(18px,1.7vw,24px);line-height:1.45}
+.sg{display:inline-flex;align-items:center;gap:26px;background:var(--sign);color:#fff;text-decoration:none;font:400 30px/1 Do,sans-serif;padding:19px 24px 19px 26px;box-shadow:inset 0 0 0 4px var(--sign),inset 0 0 0 7px #fff;border-radius:5px;transition:transform .15s}
+.sg svg{width:30px;height:30px;fill:var(--line);flex:none;transition:transform .15s}
+.sg:hover svg{transform:translateX(6px)}.sg:active{transform:scale(.98)}
+.way{position:relative;padding:clamp(70px,11vw,150px) var(--gut) 0}
+.way:before{content:"";position:absolute;top:0;bottom:0;left:calc(var(--gut) + (100% - 2*var(--gut))*.44 + 4vw - 6px);width:12px;background:repeating-linear-gradient(var(--line) 0 74px,transparent 74px 138px)}
+section{position:relative;display:grid;grid-template-columns:44% minmax(0,1fr);column-gap:8vw;align-items:center;padding-bottom:clamp(80px,12vw,170px)}
+section video,section img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;background:#5a5a58}
+.pl{display:inline-flex;align-items:center;gap:26px;background:var(--sign);padding:20px 24px;border-radius:5px;box-shadow:inset 0 0 0 4px var(--sign),inset 0 0 0 7px #fff}
+.pl b{display:block;font:400 clamp(27px,3vw,42px)/1.1 Do,sans-serif}.pl span{display:block;font:400 clamp(18px,1.7vw,23px)/1.3 Do,sans-serif;margin-top:4px}
+.pl svg{width:34px;height:46px;fill:var(--line)}
+section p{max-width:25em;margin:24px 0 0;font-size:clamp(18px,1.5vw,21px)}
+.end{padding:clamp(70px,10vw,140px) var(--gut);display:grid;grid-template-columns:1fr 1fr;gap:50px 5vw;border-top:12px solid var(--line)}
+h2{font:400 clamp(34px,4.4vw,60px)/1.12 Do,sans-serif;margin:0 0 28px}
+table{border-collapse:collapse;width:100%;max-width:540px}th,td{text-align:left;font-weight:400;padding:12px 0;border-bottom:1px solid #6b6f74;vertical-align:top}thead th,tbody th{color:#c9cbcd}thead th{font-size:16px}
+footer{padding:28px var(--gut) 50px;font-size:16px;color:#c9cbcd;display:flex;flex-wrap:wrap;gap:8px 28px}
+.m{display:none}@media(max-width:760px){.m{display:inline}.hero div{top:max(34px,env(safe-area-inset-top));bottom:max(30px,4vh);display:flex;flex-direction:column}.hero .sg{margin-top:auto}.hero:before{content:"";position:absolute;z-index:1;inset:0 0 auto;height:44%;background:linear-gradient(rgba(24,24,26,.62),transparent)}.hero:after{height:26%}.hero video{object-position:46% 50%}h1{font-size:23vw}.way:before{left:var(--gut);width:9px}section{grid-template-columns:1fr;padding-left:32px;row-gap:24px}section video,section img{order:2}.end{grid-template-columns:1fr}.sg{width:100%;justify-content:space-between}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sg,.sg svg{transition:none}}
+</style></head><body>
+<header class="hero"><video src="v/hook.mp4" poster="v/hook.jpg" autoplay muted loop playsinline aria-label="시장 골목에서 붕어빵이 달리는 게임 화면"></video>
+<div><h1>니 어데<br>가노</h1><p>지가 진짜 생선인 줄 아는 붕어빵, <br class="m">바다로 간다</p><a class="sg" href="play/?go=1">도망가기<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.500h9V4l9.500 8L12 20v-5.500H3z"/></svg></a></div></header>
+<main><div class="way">
+<section><img src="v/wake.jpg" alt="빵틀에서 막 눈을 뜬 붕어빵" loading="lazy" width="720" height="720"><div><div class="pl"><div><b>붕어빵 가게</b><span>바다까지 210m</span></div><svg viewBox="0 0 24 32" aria-hidden="true"><path d="M8.500 1h7v16H23L12 31 1 17h7.500z"/></svg></div><p>아침에 빵틀이 열리고 붕어빵이 눈을 떠요. 거울을 보더니 자기는 생선이래요. 바다에 가면 다시 물고기로 돌아올 거라고 믿어요.</p></div></section>
+<section><video src="v/held.mp4" poster="v/held.jpg" muted loop playsinline preload="none" aria-label="사장님 손에 잡힌 붕어빵이 파닥거리는 게임 화면"></video><div><div class="pl"><div><b>시장 골목</b><span>바다까지 209m</span></div><svg viewBox="0 0 24 32" aria-hidden="true"><path d="M8.500 1h7v16H23L12 31 1 17h7.500z"/></svg></div><p>사장님이 뒤에서 쫓아와요. 잡히면 마구 파닥거려서 손에서 빠져나와요. 가만있으면 도로 가게로 들고 가요.</p></div></section>
+<section><video src="v/sea.mp4" poster="v/sea.jpg" muted loop playsinline preload="none" aria-label="비둘기에게 물려 부산 산동네 위를 나는 게임 화면"></video><div><div class="pl"><div><b>산복도로 계단</b><span>바다까지 185m</span></div><svg viewBox="0 0 24 32" aria-hidden="true"><path d="M8.500 1h7v16H23L12 31 1 17h7.500z"/></svg></div><p>비둘기는 붕어빵을 먹으려고 달려들어요. 피해도 되고, 물린 김에 지붕 위로 날아가도 돼요.</p></div></section>
+</div>
+<div class="end"><div><h2>바다 쪽 길은<br>아직 만들고 있어요</h2><p style="margin:0 0 30px;max-width:25em">지금은 아랫동네까지 갈 수 있어요. 새 길이 열리면 인스타그램에 올릴게요.</p><a class="sg" href="play/?go=1">도망가기<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.500h9V4l9.500 8L12 20v-5.500H3z"/></svg></a></div>
+<table><thead><tr><th scope="col"></th><th scope="col">PC</th><th scope="col">휴대폰</th></tr></thead><tbody><tr><th scope="row">달리기</th><td>W A S D</td><td>왼쪽 밀기</td></tr><tr><th scope="row">뛰기</th><td>Space</td><td>오른쪽 톡</td></tr><tr><th scope="row">둘러보기</th><td>마우스로 끌기</td><td>오른쪽 끌기</td></tr><tr><th scope="row">잡혔을 때</th><td>Space 연타</td><td>아무 데나 연타</td></tr></tbody></table></div></main>
+<footer><span>위브 WEVE</span><a href="https://www.instagram.com/nieodegano/">인스타그램</a><a href="mailto:bbodi.design@gmail.com">문의</a><a href="privacy.html">개인정보 안내</a><a href="licenses.html">소리와 글꼴 출처</a></footer>
+<script>const io=new IntersectionObserver(l=>l.forEach(e=>{const v=e.target;e.isIntersecting?v.play().catch(()=>{}):v.pause()}),{threshold:.25});const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;document.querySelectorAll('video').forEach(v=>{if(rm){v.removeAttribute('autoplay');v.pause()}else io.observe(v)})</script>
+</body></html>
