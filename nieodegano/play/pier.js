@@ -1,4 +1,4 @@
-const u=new URL('./pier.bin?56859dcd',import.meta.url).href;
+const u=new URL('./pier.bin?1304af98',import.meta.url).href;
 const src=`onmessage=async e=>{try{const r=await fetch(e.data);if(!r.ok)throw r.status;const D=await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).json(),T=[];const b=s=>{const t=atob(s),a=new Uint8Array(t.length);for(let i=0;i<t.length;i++)a[i]=t.charCodeAt(i);T.push(a.buffer);return a.buffer};if(Array.isArray(D.groups))for(const g of D.groups)for(const k of['V','UV','C','I'])if(typeof g[k]==='string')g[k]=b(g[k]);postMessage({D},T)}catch(x){postMessage({x:String(x)})}}`;
 const plain=async()=>{const r=await fetch(u);if(!r.ok)throw Error('pack '+r.status);return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).json()};
 const load=()=>new Promise((ok,no)=>{let w;try{w=new Worker(URL.createObjectURL(new Blob([src],{type:'text/javascript'})))}catch(e){return plain().then(ok,no)}const alt=()=>{w.terminate();plain().then(ok,no)};w.onmessage=e=>{if(e.data.D){w.terminate();ok(e.data.D)}else alt()};w.onerror=alt;w.postMessage(u)});
